@@ -1,0 +1,12 @@
+# .gitignore ignores nothing that the published package needs, but npm
+# uses .gitignore when .npmignore is missing. This file replaces that,
+# so the dist/ built by the prepare script is included when a project
+# installs this repository directly from GitHub.
+node_modules/
+src/
+types/
+eslint.config.js
+tsconfig.json
+*.log
+.DS_Store
+banner.png

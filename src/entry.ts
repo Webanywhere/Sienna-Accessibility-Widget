@@ -3,6 +3,16 @@ import { getDefaultLanguage } from "./i18n/getDefaultLanguage";
 import { getScriptDataAttribute } from "./utils/getScriptDataAttribute";
 import observeHTMLLang from "./utils/observeHTMLLang";
 import {loadLanguages} from "@/i18n/Languages";
+import { pluginConfig } from "./globals/pluginConfig";
+
+const scriptEl = document.currentScript as HTMLScriptElement | null;
+if (scriptEl?.src) {
+    try {
+        pluginConfig.fontBase = new URL("fonts/", scriptEl.src).href;
+    } catch {
+        // Keep the CDN fallback in pluginConfig.
+    }
+}
 
 async function initialize() {
     if (document.readyState === 'complete' || document.readyState === 'interactive') {

@@ -62,7 +62,12 @@ const targets = {
 
 const buildTarget = targets[targetFormat];
 
+function copyFonts() {
+  fs.cpSync('./fonts', './dist/fonts', { recursive: true });
+}
+
 async function build() {
+  copyFonts();
   if (isWatch) {
     const ctx = await esbuild.context({ ...baseConfig, ...buildTarget });
     await ctx.watch();

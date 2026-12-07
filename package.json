@@ -5,19 +5,34 @@
   "main": "dist/sienna-accessibility.cjs.js",
   "module": "dist/sienna-accessibility.esm.js",
   "unpkg": "dist/sienna-accessibility.umd.js",
+  "jsdelivr": "dist/sienna-accessibility.umd.js",
+  "sideEffects": true,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/sienna-accessibility.esm.js",
+      "require": "./dist/sienna-accessibility.cjs.js",
+      "default": "./dist/sienna-accessibility.esm.js"
+    },
+    "./dist/sienna-accessibility.umd.js": "./dist/sienna-accessibility.umd.js",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "watch": "node esbuild.config.js --watch",
     "build": "node esbuild.config.js --minify",
+    "prepare": "node esbuild.config.js --minify",
     "lint": "eslint src --ext .ts,.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bennyluk/Sienna-Accessibility-Widget.git"
+    "url": "git+https://github.com/Webanywhere/Sienna-Accessibility-Widget.git"
   },
   "author": "Benny Luk",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/bennyluk/Sienna-Accessibility-Widget/issues"
+    "url": "https://github.com/Webanywhere/Sienna-Accessibility-Widget/issues"
   },
   "homepage": "https://accessibility-widget.pages.dev/",
   "devDependencies": {

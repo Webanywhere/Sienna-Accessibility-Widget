@@ -1,8 +1,9 @@
 # Ignore node_modules directory
 node_modules/
 
-# Ignore compiled output
-dist/
+# Compiled output is committed so sites can embed the GitHub build
+# (jsDelivr / raw) without installing from the npm registry.
+# dist/ is rebuilt by the prepare script on npm install.
 /.env
 .DS_Store
 
